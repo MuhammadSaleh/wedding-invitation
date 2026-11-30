@@ -1,0 +1,403 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --ink: #2f2b28;
+  --rose: #B83335;
+  --cream: #fffaf5;
+  --gold: #887043;
+  --brown: #A37C70;
+}
+
+html[lang='ar'] {
+  --head-font: "Aref Ruqaa", serif;
+  --body-font: "Alan Sans", sans-serif;
+}
+
+html[lang='en'] {
+  --head-font: "Great Vibes", serif;
+  --body-font: "Handlee", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #F0E3DA;
+  color: var(--ink);
+  font-family: var(--body-font)
+}
+
+html[lang='ar'] body {
+  font-size: 16px;
+}
+
+html[lang='en'] body {
+  font-size: 18px;
+}
+
+body.no-overflow {
+  overflow: hidden;
+}
+
+.wrapper {
+  width: 90%;
+  margin: 0 auto;
+}
+
+/**/
+.intro-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  cursor: pointer;
+  transition: 3s;
+}
+
+.intro-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+section.hero-section {
+  background: url('../images/hero-back-pattern.jpg') repeat-y top center / contain;
+  text-align: center;
+  position: relative;
+}
+
+.invt__back:before,
+.invt__back:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  left: 0;
+  pointer-events: none;
+}
+
+.invt__back:before {
+  background: url('../images/hero-back-top.jpg') no-repeat top center / contain;
+  top: 0;
+  height: 100%;
+}
+
+.invt__back:after {
+  background: url('../images/hero-back-bottom.jpg') no-repeat bottom center / contain;
+  bottom: 0;
+  height: 100%;
+}
+
+img.invt-ayah {
+  margin-top: 30vw;
+  width: 50vw;
+}
+
+p.invt-msg {
+  font-size: 4.5vw;
+  color: var(--gold);
+  margin: 0 0 40px;
+  padding: 0px 16vw;
+}
+
+html[dir='rtl'] p.invt-msg span:first-child {
+  display: block;
+}
+
+.invt-names {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  padding: 0px 16vw;
+}
+
+img.invt-logo {
+  width: 40px;
+}
+
+.invt-groom,
+.invt-bride {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.invt-groom b,
+.invt-bride b {
+  font-size: clamp(24px, 6vw, 40px);
+  color: var(--rose);
+}
+
+.invt-groom span,
+.invt-bride span {
+  color: var(--gold);
+  font-size: clamp(12px, 3vw, 20px);
+}
+
+
+html[lang='en'] .invt-groom span,
+html[lang='en'] .invt-bride span {
+  letter-spacing: 2px;
+}
+
+html[lang='en'] .invt-groom b,
+html[lang='en'] .invt-bride b {
+  font-family: var(--head-font);
+  font-size: clamp(24px, 7vw, 40px);
+}
+
+span.invt-date {
+  font-family: var(--head-font);
+  font-size: 30px;
+  margin-top: 20px;
+  display: block;
+  color: #887043;
+}
+
+
+.invt__wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.invt-portrait {
+  margin-top: 5vw;
+  position: relative;
+}
+
+.invt-portrait img {
+  max-height: 70vw;
+  opacity: 0.8;
+  filter: hue-rotate(365deg);
+}
+
+img.butterfly {
+  position: absolute;
+  top: 130px;
+  width: 20px;
+  left: 50%;
+  margin-left: -5px;
+}
+
+.invt-portrait:before,
+.invt-portrait:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.invt-portrait:before {
+  background: url("../images/flowers-right.png") no-repeat bottom right;
+  right: 0;
+}
+
+.invt-portrait:after {
+  background: url("../images/flowers-left.png") no-repeat bottom left;
+  left: 0;
+}
+
+/**/
+section.details-section {
+  padding-top: 5vw;
+}
+
+.details__head {
+  text-align: center;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.details__head h2 {
+  font-family: var(--head-font);
+  font-size: 40px;
+  margin-bottom: 0;
+  font-weight: normal;
+}
+
+
+.details__head p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+.splide {
+  margin-top: 30px;
+}
+
+.details__info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.details__info {
+  margin-top: 30px;
+}
+
+.details__info ul li {
+  margin-bottom: 30px;
+  /* Group 7 */
+  background: linear-gradient(135deg, #E6B990 0%, #E6E0D4 100%);
+  border: 1px solid #977D64;
+  box-shadow: 0px 2px 31px #D6B8A1;
+  border-radius: 20px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+
+
+.details__info ul li p {
+  margin-bottom: 0;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--ink);
+}
+
+.details__info ul li img {
+  grid-column: 1/2;
+  grid-row: 1/3;
+  margin-inline-end: 20px;
+}
+
+.details__info ul li p {}
+
+.details__info ul li b {
+  font-weight: normal;
+  font-size: 20px;
+}
+
+/**/
+section.congts-section {
+  padding-top: 5vw;
+}
+
+.congts__head {
+  text-align: center;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.congts__head h2 {
+  font-family: var(--head-font);
+  font-size: 40px;
+  margin-bottom: 0;
+}
+
+
+.congts__head p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+ul.congts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  margin-top: 30px;
+}
+
+li.congts__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin-bottom: 20px;
+  background-color: var(--cream);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+span.congts__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  grid-row: 1/3;
+  background-color: var(--brown);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  font-size: 20px;
+  margin-inline-end: 20px;
+}
+
+li.congts__item p {
+  margin-bottom: 0;
+}
+
+li.congts__item b {
+  color: var(--brown);
+}
+
+/**/
+.footer__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-start p {
+  margin: 0;
+  max-width: 300px;
+}
+
+.footer-start h2 {
+  margin: 0;
+  font-size: 40px;
+  font-family: var(--head-font);
+  line-height: 100%;
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+
+img.footer-logo {
+  height: 90px;
+}
+
+section.footer {
+  padding: 30px 0;
+  background-color: var(--ink);
+}
+
+.footer-start {
+  color: #c4a38c;
+}
+
+
+dotlottie-wc {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}

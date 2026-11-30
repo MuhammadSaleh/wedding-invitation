@@ -1,0 +1,9 @@
+{
+  "name": "My Wedding Invitation",
+  "version": "1.0.0",
+  "author": "Muhammad Saleh",
+  "license": "ISC",
+  "scripts": {
+    "start": "npx --yes http-server -p 4173 -c-1"
+  }
+}
