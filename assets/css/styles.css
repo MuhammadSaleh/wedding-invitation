@@ -60,6 +60,25 @@ body.no-overflow {
   transition: 3s;
 }
 
+.intro-video:before,
+.intro-video:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100vh;
+  background: #ebd6d2;
+  z-index: 1;
+}
+
+.intro-video:before {
+  left: 0;
+}
+
+.intro-video:after {
+  right: 0;
+}
+
 .intro-video video {
   display: block;
   width: 100%;
