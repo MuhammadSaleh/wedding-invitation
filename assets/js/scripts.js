@@ -1,5 +1,8 @@
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') || 'en';
+const audio = new Audio(`./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`)
+
+
 
 // Reset scroll position to top on page load
 window.scrollTo({ top: 0 });
@@ -21,9 +24,12 @@ introVideoWrapper?.addEventListener("click", (e) => {
 
     introVideoWrapper.classList.add('fade-out');
 
-    startMusic();
+    audio.play();
+    audio.loop = true;
+
     initSlideshow();
     startAnimation();
+    observeWindowVisibilityChange();
 
     setTimeout(() => {
       introVideoWrapper.remove();
@@ -48,12 +54,6 @@ function localizeTexts(data) {
   })
 }
 
-
-function startMusic() {
-  const audio = new Audio(`./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`)
-  audio.play();
-  audio.loop = true;
-}
 
 function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
   let rafId = null;
@@ -131,3 +131,16 @@ function applyAnimation(nodes, animation) {
 }
 
 
+function observeWindowVisibilityChange() {
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden && !audio.paused) {
+      audio.pause();
+    } else if (!document.hidden && audio.paused) {
+      try {
+        await audio.play();
+      } catch (e) {
+        console.log("Error resuming audio:", e);
+      }
+    }
+  });
+}
