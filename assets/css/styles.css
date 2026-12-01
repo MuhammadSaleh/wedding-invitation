@@ -58,6 +58,7 @@ body.no-overflow {
   z-index: 9999;
   cursor: pointer;
   transition: 3s;
+  background: #ebd6d2;
 }
 
 .intro-video:before,
