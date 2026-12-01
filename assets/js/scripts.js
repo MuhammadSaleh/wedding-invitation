@@ -48,7 +48,7 @@ function startMusic() {
   audio.play();
 }
 
-function startAutoScroll({ speed = 1, pauseOnInput = true } = {}) {
+function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
   let rafId = null;
   let paused = false;
 
