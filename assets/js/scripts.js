@@ -1,6 +1,14 @@
+const params = new URLSearchParams(location.search);
+const lang = params.get('lang') || 'en';
+
+// Reset scroll position to top on page load
 window.scrollTo({ top: 0 });
+
+// Localizing
 localize();
 
+// initSlideshow();
+// startAnimation();
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -19,21 +27,19 @@ introVideoWrapper?.addEventListener("click", (e) => {
 
     setTimeout(() => {
       introVideoWrapper.remove();
-      startAutoScroll({ speed: 0.5 })
-    }, 2000)
+      startAutoScroll({ speed: 1 });
+    }, 5000)
   }, 5000)
 }, { once: true });
 
 
 // Localizing
 function localize() {
-  const params = new URLSearchParams(location.search);
-  const lang = params.get('lang') || 'en';
-
   fetch(`./languages/${lang}.json`).then(r => r.text()).then(localizeTexts);
   document.documentElement.lang = lang;
   document.dir = lang === 'ar' ? 'rtl' : 'ltr';
 }
+
 function localizeTexts(data) {
   data = JSON.parse(data);
   document.querySelectorAll('[data-lang]').forEach((node) => {
@@ -44,8 +50,9 @@ function localizeTexts(data) {
 
 
 function startMusic() {
-  const audio = new Audio('./assets/music.mp3')
+  const audio = new Audio(`./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`)
   audio.play();
+  audio.loop = true;
 }
 
 function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
@@ -100,7 +107,7 @@ function initSlideshow() {
     rewind: true,
     perPage: 1,
     perMove: 1,
-    direction: 'rtl',
+    direction: lang === 'ar' ? 'rtl' : 'ltr',
     autoplay: true,
     autoPlay: true
   }).mount();
