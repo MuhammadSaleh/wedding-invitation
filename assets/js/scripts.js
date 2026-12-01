@@ -1,5 +1,6 @@
-// introVideo();
 window.scrollTo({ top: 0 });
+localize();
+
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -14,6 +15,7 @@ introVideoWrapper?.addEventListener("click", (e) => {
 
     startMusic();
     initSlideshow();
+    startAnimation();
 
     setTimeout(() => {
       introVideoWrapper.remove();
@@ -23,59 +25,27 @@ introVideoWrapper?.addEventListener("click", (e) => {
 }, { once: true });
 
 
+// Localizing
+function localize() {
+  const params = new URLSearchParams(location.search);
+  const lang = params.get('lang') || 'en';
+
+  fetch(`./languages/${lang}.json`).then(r => r.text()).then(localizeTexts);
+  document.documentElement.lang = lang;
+  document.dir = lang === 'ar' ? 'rtl' : 'ltr';
+}
+function localizeTexts(data) {
+  data = JSON.parse(data);
+  document.querySelectorAll('[data-lang]').forEach((node) => {
+    const langkey = node.getAttribute('data-lang');
+    node.innerText = data[langkey];
+  })
+}
+
 
 function startMusic() {
   const audio = new Audio('./assets/music.mp3')
   audio.play();
-}
-
-const targetDate = new Date("2026-12-26T19:00:00+02:00");
-
-function updateCountdown() {
-  const remaining = targetDate.getTime() - Date.now();
-
-  if (remaining <= 0) {
-    document.querySelector("#days").textContent = "0";
-    document.querySelector("#hours").textContent = "0";
-    document.querySelector("#minutes").textContent = "0";
-    return;
-  }
-
-  const days = Math.floor(remaining / 86400000);
-  const hours = Math.floor((remaining % 86400000) / 3600000);
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-
-  document.querySelector("#days").textContent = String(days);
-  document.querySelector("#hours").textContent = String(hours);
-  document.querySelector("#minutes").textContent = String(minutes);
-}
-
-// updateCountdown();
-// setInterval(updateCountdown, 60000);
-
-const form = document.querySelector("#rsvpForm");
-const status = document.querySelector("#formStatus");
-
-function reservationForm() {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = new FormData(form).get("name").trim();
-    status.textContent = `شكرًا ${name}، تم تسجيل تأكيد حضورك.`;
-  });
-
-  const declineButton = document.querySelector("#declineButton");
-  declineButton.addEventListener("click", () => {
-    const nameInput = form.elements.name;
-    const name = nameInput.value.trim();
-    status.textContent = name ? `شكرًا ${name}، نأسف لعدم حضورك وسنفتقدك.` : "شكرًا، نأسف لعدم حضورك وسنفتقدك.";
-  });
-
-  document.querySelectorAll(".message-avatar").forEach((button) => {
-    button.addEventListener("click", () => {
-      button.blur();
-    });
-  });
-
 }
 
 function startAutoScroll({ speed = 1, pauseOnInput = true } = {}) {
@@ -124,13 +94,6 @@ function startAutoScroll({ speed = 1, pauseOnInput = true } = {}) {
   return { stop, pause: () => (paused = true), resume: () => (paused = false) };
 }
 
-// Usage:
-// const scroller = startAutoScroll({ speed: 1.5 });
-// Stop later: scroller.stop();
-
-
-
-
 function initSlideshow() {
   new Splide(".splide", {
     type: "loop",
@@ -143,22 +106,21 @@ function initSlideshow() {
   }).mount();
 }
 
+// setTimeout(() => startAnimation(), 1e3)
 
-
-// Localizing
-function localize() {
-  const params = new URLSearchParams(location.search);
-  const lang = params.get('lang') || 'en';
-
-  fetch(`./languages/${lang}.json`).then(r => r.text()).then(localizeTexts);
-  document.documentElement.lang = lang;
-  document.dir = lang === 'ar' ? 'rtl' : 'ltr';
+function startAnimation() {
+  applyAnimation("img.invt-ayah", "fadeInUp");
+  applyAnimation(".invt-msg", "fadeInUp");
+  applyAnimation(".invt-logo", "fadeIn");
+  applyAnimation(".invt-groom, .invt-bride", "fadeIn");
+  applyAnimation("span.invt-date", "fadeInUp");
+  applyAnimation(".invt-portrait", "fadeIn");
 }
-function localizeTexts(data) {
-  data = JSON.parse(data);
-  document.querySelectorAll('[data-lang]').forEach((node) => {
-    const langkey = node.getAttribute('data-lang');
-    node.innerText = data[langkey];
-  })
+function applyAnimation(nodes, animation) {
+  try {
+    document.querySelectorAll(nodes).forEach(el => el.style.animationName = animation);
+  }
+  catch (e) { console.log(e, nodes, animation); }
 }
-localize();
+
+
