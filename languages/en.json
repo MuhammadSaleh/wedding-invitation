@@ -15,5 +15,20 @@
     "wedding-location-label": "Venue",
     "wedding-location-value": "Garden Plaza Hall, Maadi Island",
     "thank-you": "Thank You!",
-    "thank-you-msg": "From the bottom of our hearts, for being a part of our special day."
+    "thank-you-msg": "From the bottom of our hearts, for being a part of our special day.",
+    "upload-details-head": "Upload Photos",
+    "upload-details-description": "We would love to see your photos from our wedding celebration! Please upload your favorite moments and share them with us.",
+    "upload-details-button": "Upload Photos",
+    "rsvp-head": "Congrats Message",
+    "rsvp-question-message": "Will you honor us with your presence at our wedding celebration?",
+    "rsvp-name-label": "Your Name",
+    "rsvp-name-placeholder": "Enter your name",
+    "rsvp-attendance-label": "Will you attend?",
+    "rsvp-attendance-yes": "Yes, I will attend",
+    "rsvp-attendance-no": "No, I cannot attend",
+    "rsvp-message-label": "Message",
+    "rsvp-message-placeholder": "Leave a message for the couple",
+    "rsvp-submit-button": "Submit RSVP",
+    "rsvp-success-message": "Thank you for your RSVP! We look forward to celebrating with you.",
+    "rsvp-error-message": "There was an error submitting your RSVP. Please try again later."
 }

@@ -15,5 +15,20 @@
     "wedding-location-label": "مكان الحفل",
     "wedding-location-value": "قاعة جاردن بلازا بجزيرة المعادي",
     "thank-you": "شكرًا لك!",
-    "thank-you-msg": "من قلوبنا لكونك جزءًا من يومنا المميز"
+    "thank-you-msg": "من قلوبنا لكونك جزءًا من يومنا المميز",
+    "upload-details-head": "ارفع صورك",
+    "upload-details-description": "نود أن نرى صورك من حفل زفافنا! يرجى تحميل لحظاتك المفضلة ومشاركتها معنا.",
+    "upload-details-button": "رفع الصور",
+    "rsvp-head": "رسالة تهنئة",
+    "rsvp-question-message": "هل ستشرفنا بحضور حفل الزفاف؟",
+    "rsvp-name-label": "اسمك",
+    "rsvp-name-placeholder": "أدخل اسمك",
+    "rsvp-attendance-label": "هل ستتمكن من الحضور؟",
+    "rsvp-attendance-yes": "نعم، سأحضر",
+    "rsvp-attendance-no": "لا، لا أستطيع الحضور",
+    "rsvp-message-label": "رسالة",
+    "rsvp-message-placeholder": "اترك رسالة للعروسين",
+    "rsvp-submit-button": "إرسال تأكيد الحضور",
+    "rsvp-success-message": "شكرًا لتأكيد حضورك! نتطلع للاحتفال معك.",
+    "rsvp-error-message": "حدث خطأ أثناء إرسال تأكيد الحضور. يرجى المحاولة مرة أخرى لاحقًا."
 }

@@ -35,87 +35,79 @@
     <link rel="stylesheet" href="./assets/lib/animate.css/animate.min.css">
     <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js" type="module"></script>
     <!-- preload -->
-     <link rel="preload" href="./assets/sounds/music-1.mp3" as="audio" type="audio/mpeg">
-     <link rel="preload" href="./assets/sounds/music-2.mp3" as="audio" type="audio/mpeg">
-     <link rel="preload" href="./assets/sounds/music-3.mp3" as="audio" type="audio/mpeg">
-     <link rel="preload" href="./assets/sounds/music-4.mp3" as="audio" type="audio/mpeg">
-     <link rel="preload" href="./assets/sounds/music-5.mp3" as="audio" type="audio/mpeg">
+    <link rel="preload" href="./assets/sounds/music-1.mp3" as="audio" type="audio/mpeg">
+    <link rel="preload" href="./assets/sounds/music-2.mp3" as="audio" type="audio/mpeg">
+    <link rel="preload" href="./assets/sounds/music-3.mp3" as="audio" type="audio/mpeg">
+    <link rel="preload" href="./assets/sounds/music-4.mp3" as="audio" type="audio/mpeg">
+    <link rel="preload" href="./assets/sounds/music-5.mp3" as="audio" type="audio/mpeg">
 </head>
-<body class="no-overflow">
-
-<body>
-    <div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div>
-    <div class="main-container">
-        <section class="hero-section" id="#Invitation">
-            <div class="invt__back"></div>
-            <div class="invt__wrapper">
-                <img class="invt-ayah" src="./assets/images/ayah.svg" alt="ayah">
-                <p class="invt-msg">
-                    <span data-lang="invit-msg-1"></span>
-                    <span data-lang="invit-msg-2"></span>
-                </p>
-                <div class="invt-names">
-                    <div class="invt-groom">
-                        <b data-lang="groom-name"></b>
-                        <span data-lang="groom-family"></span>
-                    </div>
-                    <img src="./assets/images/logo.svg" alt="logo" class="invt-logo">
-                    <div class="invt-bride">
-                        <b data-lang="bride-name"></b>
-                        <span data-lang="bride-family"></span>
-                    </div>
+<!-- <body class="no-overflow"> -->
+<!-- <body> -->
+<!-- <div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div> -->
+<div class="main-container">
+    <section class="hero-section" id="#Invitation">
+        <div class="invt__back"></div>
+        <div class="invt__wrapper">
+            <img class="invt-ayah" src="./assets/images/ayah.svg" alt="ayah">
+            <p class="invt-msg">
+                <span data-lang="invit-msg-1"></span>
+                <span data-lang="invit-msg-2"></span>
+            </p>
+            <div class="invt-names">
+                <div class="invt-groom">
+                    <b data-lang="groom-name"></b>
+                    <span data-lang="groom-family"></span>
                 </div>
-                <span class="invt-date" data-lang="wedding-date"></span>
-                <div class="invt-portrait">
-                    <img src="./assets/images/portrait2.png" alt="portrait">
-                    <dotlottie-wc src="./assets/images/fall.json" autoplay loop></dotlottie-wc>
+                <img src="./assets/images/logo.svg" alt="logo" class="invt-logo">
+                <div class="invt-bride">
+                    <b data-lang="bride-name"></b>
+                    <span data-lang="bride-family"></span>
                 </div>
             </div>
-        </section>
-        <section class="details-section">
-            <div class="details__head">
-                <h2 data-lang="wedding-details-head"></h2>
-                <p data-lang="wedding-details-description">.</p>
-                <img src="./assets/images/line.svg" alt="line">
+            <span class="invt-date" data-lang="wedding-date"></span>
+            <div class="invt-portrait">
+                <img src="./assets/images/portrait2.png" alt="portrait">
+                <dotlottie-wc src="./assets/images/fall.json" autoplay loop></dotlottie-wc>
             </div>
-            <div class="splide details__venue">
-                <div class="splide__track">
-                    <div class="splide__list">
-                        <div class="splide__slide">
-                            <img src="./assets/images/venue-1.jpg" alt="venue-1" width="100%">
-                        </div>
-                        <div class="splide__slide">
-                            <img src="./assets/images/venue-2.jpg" alt="venue-2" width="100%">
-                        </div>
-                        <div class="splide__slide">
-                            <img src="./assets/images/venue-3.jpg" alt="venue-3" width="100%">
-                        </div>
-                    </div>
-                </div>
+        </div>
+    </section>
+    <section class="details-section">
+        <div class="details__head">
+            <h2 data-lang="wedding-details-head"></h2>
+            <p data-lang="wedding-details-description">.</p>
+            <img src="./assets/images/line.svg" alt="line">
+        </div>
+        <div class="details__venue">
+            <div class="">
+                <img src="./assets/images/venue-1.jpg" alt="venue-1" width="100%">
             </div>
-            <div class="wrapper details__wrapper">
-                <div class="details__info">
-                    <ul>
-                        <li>
-                            <img src="./assets/images/calendar-lines.svg" alt="Date" height="20" aria-hidden="true">
-                            <b data-lang="wedding-date-label"></b>
-                            <p data-lang="wedding-date-value"></p>
-                        </li>
-                        <li>
-                            <img src="./assets/images/clock.svg" alt="Time" height="20" aria-hidden="true">
-                            <b data-lang="wedding-time-label"></b>
-                            <p data-lang="wedding-time-value"></p>
-                        </li>
-                        <li>
-                            <img src="./assets/images/marker.svg" alt="Location" height="20" aria-hidden="true">
-                            <b data-lang="wedding-location-label"></b>
-                            <p data-lang="wedding-location-value"></p>
-                        </li>
-                    </ul>
-                </div>
+        </div>
+        <div class="wrapper details__wrapper">
+            <div class="details__info">
+                <ul>
+                    <li>
+                        <img src="./assets/images/calendar-lines.svg" alt="Date" height="20" aria-hidden="true">
+                        <b data-lang="wedding-date-label"></b>
+                        <i></i>
+                        <p data-lang="wedding-date-value"></p>
+                    </li>
+                    <li>
+                        <img src="./assets/images/clock.svg" alt="Time" height="20" aria-hidden="true">
+                        <b data-lang="wedding-time-label"></b>
+                        <i></i>
+                        <p data-lang="wedding-time-value"></p>
+                    </li>
+                    <li>
+                        <img src="./assets/images/marker.svg" alt="Location" height="20" aria-hidden="true">
+                        <b data-lang="wedding-location-label"></b>
+                        <i></i>
+                        <p data-lang="wedding-location-value"></p>
+                    </li>
+                </ul>
             </div>
-        </section>
-        <!-- <section class="congts-section">
+        </div>
+    </section>
+    <!-- <section class="congts-section">
         <div class="congts__wrapper wrapper">
             <div class="congts__head">
                 <h2>رسائل التهنئة</h2>
@@ -145,23 +137,58 @@
                 </li>
             </ul>
         </div>
+    </section> -->
+    <section class="upload-section">
+        <div class="wrapper upload__wrapper">
+            <div class="details__head">
+                <h2 data-lang="upload-details-head"></h2>
+                <p data-lang="upload-details-description"></p>
+                <img class="line" src="./assets/images/line.svg" alt="line">
+            </div>
+            <a href="https://eventpixel.app/event/ZzXtyxQA0g07mCv56PuG/upload" class="upload__btn" target="_blank" rel="noopener noreferrer">
+                <img src="./assets/images/photo-camera.svg" alt="logo" height="30">
+                <span data-lang="upload-details-button"></span>
+            </a>
+        </div>
     </section>
     <section class="reserve-section">
-    </section> -->
-        <section class="footer">
-            <div class="wrapper footer__wrapper">
-                <div class="footer-start">
-                    <h2 data-lang="thank-you"></h2>
-                    <p data-lang="thank-you-msg"></p>
+        <div class="reserve__wrapper wrapper">
+            <form action="https://eventpixel.app/event/ZzXtyxQA0g07mCv56PuG/rsvp" class="reserve__form" target="_blank" rel="noopener noreferrer">
+                <h2 data-lang="rsvp-head"></h2>
+                <label class="rsvp-label">
+                    <b data-lang="rsvp-name-label"></b>
+                    <input type="text" name="name" placeholder="......" required>
+                </label>
+                <label class="rsvp-label">
+                    <b data-lang="rsvp-message-label"></b>
+                    <textarea type="text" name="message" placeholder="......" required rows="1"></textarea>
+                </label>
+                <p data-lang="rsvp-question-message"></p>
+                <div class="rsvp-options">
+                    <button type="submit" name="rsvp" value="yes" class="rsvp-option rsvp-yes">
+                        <span data-lang="rsvp-attendance-yes"></span>
+                    </button>
+                    <button type="submit" name="rsvp" value="no" class="rsvp-option rsvp-no">
+                        <span data-lang="rsvp-attendance-no"></span>
+                    </button>
                 </div>
-                <div class="footer-end">
-                    <img src="./assets/images/logo.svg" alt="logo" class="footer-logo">
-                </div>
+            </form>
+        </div>
+    </section>
+    <section class="footer">
+        <div class="wrapper footer__wrapper">
+            <div class="footer-start">
+                <h2 data-lang="thank-you"></h2>
+                <p data-lang="thank-you-msg"></p>
             </div>
-        </section>
-    </div>
-    <script src="./assets/lib/splide-4.1.3/dist/js/splide.min.js"></script>
-    <script src="./assets/js/scripts.js" type="module"></script>
+            <div class="footer-end">
+                <img src="./assets/images/logo.svg" alt="logo" class="footer-logo">
+            </div>
+        </div>
+    </section>
+</div>
+<script src="./assets/lib/splide-4.1.3/dist/js/splide.min.js"></script>
+<script src="./assets/js/scripts.js" type="module"></script>
 </body>
 
 </html>

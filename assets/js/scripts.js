@@ -11,7 +11,7 @@ window.scrollTo({ top: 0 });
 localize();
 
 // initSlideshow();
-// startAnimation();
+startAnimation();
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -27,7 +27,7 @@ introVideoWrapper?.addEventListener("click", (e) => {
     audio.play();
     audio.loop = true;
 
-    initSlideshow();
+    // initSlideshow();
     startAnimation();
     observeWindowVisibilityChange();
 
@@ -101,19 +101,18 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
   return { stop, pause: () => (paused = true), resume: () => (paused = false) };
 }
 
-function initSlideshow() {
-  new Splide(".splide", {
-    type: "loop",
-    rewind: true,
-    perPage: 1,
-    perMove: 1,
-    direction: lang === 'ar' ? 'rtl' : 'ltr',
-    autoplay: true,
-    autoPlay: true
-  }).mount();
-}
+// function initSlideshow() {
+//   new Splide(".splide", {
+//     type: "loop",
+//     rewind: true,
+//     perPage: 1,
+//     perMove: 1,
+//     direction: lang === 'ar' ? 'rtl' : 'ltr',
+//     autoplay: true,
+//     autoPlay: true
+//   }).mount();
+// }
 
-// setTimeout(() => startAnimation(), 1e3)
 
 function startAnimation() {
   applyAnimation("img.invt-ayah", "fadeInUp");
