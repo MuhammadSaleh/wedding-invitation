@@ -27,6 +27,7 @@ window.scrollTo({ top: 0 });
 // Localizing
 localize();
 connectRsvpForm();
+connectInstallPrompt();
 listenForApprovedMessages();
 
 // initSlideshow();
@@ -114,6 +115,43 @@ function createMessageItem(record) {
   item.append(avatar, username, message);
 
   return item;
+}
+
+function connectInstallPrompt() {
+  const installButton = document.querySelector(".install-app-button");
+  if (!installButton) return;
+
+  let deferredPrompt = null;
+
+  if (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  ) {
+    installButton.hidden = true;
+    return;
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installButton.hidden = true;
+  });
+
+  installButton.addEventListener("click", async () => {
+    if (!deferredPrompt) {
+      return;
+    }
+
+    const prompt = deferredPrompt;
+    deferredPrompt = null;
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    if (choice.outcome === "accepted") installButton.hidden = true;
+  });
 }
 
 function connectRsvpForm() {

@@ -365,7 +365,9 @@ section.details-section {
   flex-wrap: wrap;
 }
 
-a.wedding-link {
+a.wedding-link,
+button.wedding-link {
+  background: transparent;
   border: 1px solid var(--brown);
   color: var(--ink);
   padding: 20px;
@@ -381,6 +383,15 @@ a.wedding-link {
   transition: all 0.2s ease-in-out;
   margin: 0 auto;
   flex-grow: 1;
+  cursor: pointer;
+}
+
+.install-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--gold);
+  font-size: 14px;
+  text-align: center;
 }
 
 /**/
@@ -524,6 +535,7 @@ dotlottie-wc {
 
 section.upload-section {
   padding: 50px 0;
+  background-color: var(--cream);
 }
 
 a.upload__btn {
