@@ -385,12 +385,8 @@ button.wedding-link {
   cursor: pointer;
 }
 
-.install-status {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--gold);
-  font-size: 14px;
-  text-align: center;
+.install-app-button.hide {
+  display: none;
 }
 
 /**/

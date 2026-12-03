@@ -126,24 +126,15 @@ function connectInstallPrompt() {
 
   let deferredPrompt = null;
 
-  if (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true
-  ) {
-    installButton.hidden = true;
-    return;
-  } else {
-    installButton.hidden = false;
-  }
-
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event;
+    installButton.classList.remove("hide");
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
-    installButton.hidden = true;
+    installButton.classList.add("hide");
   });
 
   installButton.addEventListener("click", async () => {
@@ -155,7 +146,7 @@ function connectInstallPrompt() {
     deferredPrompt = null;
     await prompt.prompt();
     const choice = await prompt.userChoice;
-    if (choice.outcome === "accepted") installButton.hidden = true;
+    if (choice.outcome === "accepted") installButton.classList.add("hide");
   });
 }
 
