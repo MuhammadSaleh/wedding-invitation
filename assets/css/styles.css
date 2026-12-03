@@ -17,11 +17,13 @@ html {
 html[lang='ar'] {
   --head-font: "Aref Ruqaa", serif;
   --body-font: "Alan Sans", sans-serif;
+  --multilingual-font: "Alan Sans", "Handlee", sans-serif;
 }
 
 html[lang='en'] {
   --head-font: "Great Vibes", serif;
   --body-font: "Handlee", sans-serif;
+  --multilingual-font: "Handlee", "Alan Sans", sans-serif;
 }
 
 body {
@@ -389,21 +391,27 @@ ul.congts__list {
   padding: 0;
   list-style: none;
   margin-top: 30px;
+  font-family: var(--multilingual-font);
+}
+
+p.congts__status {
+  text-align: center;
+  color: var(--brown);
 }
 
 li.congts__item {
   display: grid;
   grid-template-columns: auto 1fr;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   background-color: var(--cream);
-  padding: 30px;
+  padding: 10px;
   border-radius: 20px;
 }
 
 span.congts__avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
   grid-row: 1/3;
   background-color: var(--brown);
   color: var(--cream);
@@ -412,12 +420,22 @@ span.congts__avatar {
   justify-content: center;
   text-align: center;
   font-weight: bold;
-  font-size: 20px;
+  font-size: 16px;
   margin-inline-end: 20px;
 }
 
 li.congts__item p {
   margin-bottom: 0;
+  margin-top: 0px;
+  text-align: start;
+}
+
+[lang='ar'] li.congts__item p {
+  text-align: right;
+}
+
+[lang='en'] li.congts__item p {
+  text-align: left;
 }
 
 li.congts__item b {
@@ -444,7 +462,6 @@ li.congts__item b {
   line-height: 100%;
   margin-bottom: 10px;
   font-weight: normal;
-  animation: pulse 2s linear infinite alternate;
 }
 
 [lang='ar'] .footer-start h2 {
@@ -567,6 +584,11 @@ form.reserve__form p {
   text-align: center;
   font-size: 20px;
   margin-top: 50px;
+}
+
+form.reserve__form p.rsvp-status {
+  min-height: 1.5em;
+  margin: 12px 0 0;
 }
 
 .rsvp-options {

@@ -138,3 +138,6 @@ out
 
 .github
 /.vscode
+.firebaserc
+firebase.json
+database.rules.json

@@ -107,37 +107,6 @@
             </div>
         </div>
     </section>
-    <!-- <section class="congts-section">
-        <div class="congts__wrapper wrapper">
-            <div class="congts__head">
-                <h2>رسائل التهنئة</h2>
-                <img src="./assets/images/line.svg" alt="line">
-            </div>
-            <ul class="congts__list">
-                <li class="congts__item">
-                    <span class="congts__avatar">
-                        ط أ
-                    </span>
-                    <b>طارق أحمد</b>
-                    <p>ألف مبروك للعروسين ربنا يتمم لكم على خير ويرزقكم الخير والصلاح</p>
-                </li>
-                <li class="congts__item">
-                    <span class="congts__avatar">
-                        ط أ
-                    </span>
-                    <b>طارق أحمد</b>
-                    <p>ألف مبروك للعروسين ربنا يتمم لكم على خير ويرزقكم الخير والصلاح</p>
-                </li>
-                <li class="congts__item">
-                    <span class="congts__avatar">
-                        ط أ
-                    </span>
-                    <b>طارق أحمد</b>
-                    <p>ألف مبروك للعروسين ربنا يتمم لكم على خير ويرزقكم الخير والصلاح</p>
-                </li>
-            </ul>
-        </div>
-    </section> -->
     <section class="upload-section">
         <div class="wrapper upload__wrapper">
             <div class="details__head">
@@ -153,15 +122,15 @@
     </section>
     <section class="reserve-section">
         <div class="reserve__wrapper wrapper">
-            <form action="https://eventpixel.app/event/ZzXtyxQA0g07mCv56PuG/rsvp" class="reserve__form" target="_blank" rel="noopener noreferrer">
+            <form id="rsvp-form" class="reserve__form">
                 <h2 data-lang="rsvp-head"></h2>
                 <label class="rsvp-label">
                     <b data-lang="rsvp-name-label"></b>
-                    <input type="text" name="name" placeholder="......" required>
+                    <input type="text" name="name" placeholder="......" maxlength="120" required>
                 </label>
                 <label class="rsvp-label">
                     <b data-lang="rsvp-message-label"></b>
-                    <textarea type="text" name="message" placeholder="......" required rows="1"></textarea>
+                    <textarea name="message" placeholder="......" maxlength="1000" required rows="1"></textarea>
                 </label>
                 <p data-lang="rsvp-question-message"></p>
                 <div class="rsvp-options">
@@ -172,7 +141,19 @@
                         <span data-lang="rsvp-attendance-no"></span>
                     </button>
                 </div>
+                <p class="rsvp-status" role="status" aria-live="polite"></p>
             </form>
+        </div>
+    </section>
+    <section class="congts-section">
+        <div class="congts__wrapper wrapper">
+            <div class="congts__head">
+                <h2 data-lang="messages-head"></h2>
+                <img src="./assets/images/line.svg" alt="line" class="line">
+            </div>
+            <ul class="congts__list">
+            </ul>
+            <p class="congts__status" role="status" aria-live="polite" data-lang="messages-loading"></p>
         </div>
     </section>
     <section class="footer">

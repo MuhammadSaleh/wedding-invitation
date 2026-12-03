@@ -30,5 +30,9 @@
     "rsvp-message-placeholder": "Leave a message for the couple",
     "rsvp-submit-button": "Submit RSVP",
     "rsvp-success-message": "Thank you for your RSVP! We look forward to celebrating with you.",
-    "rsvp-error-message": "There was an error submitting your RSVP. Please try again later."
+    "rsvp-error-message": "There was an error submitting your RSVP. Please try again later.",
+    "messages-head": "Guest Book",
+    "messages-loading": "Loading messages...",
+    "messages-empty": "No approved messages yet.",
+    "messages-error": "Unable to load messages right now."
 }
