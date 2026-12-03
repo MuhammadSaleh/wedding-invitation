@@ -24,15 +24,15 @@ const audio = new Audio(`./assets/sounds/music-${Math.round(Math.random() * 5) +
 // Reset scroll position to top on page load
 window.scrollTo({ top: 0 });
 
-// Localizing
+// Initialize the app
 localize();
 connectRsvpForm();
 connectInstallPrompt();
 listenForApprovedMessages();
 
 // initSlideshow();
-startAnimation();
-startFallingDecorations();
+// startAnimation();
+// startFallingDecorations();
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -51,10 +51,12 @@ introVideoWrapper?.addEventListener("click", (e) => {
     // initSlideshow();
     startAnimation();
     observeWindowVisibilityChange();
+    startFallingDecorations();
+
 
     setTimeout(() => {
       introVideoWrapper.remove();
-      startAutoScroll({ speed: 1 });
+      startAutoScroll({ speed: 0.5, pauseOnInput: true });
     }, 5000)
   }, 5000)
 }, { once: true });
@@ -212,9 +214,10 @@ function connectRsvpForm() {
 function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
   let rafId = null;
   let paused = false;
+  let inputFocused = false;
 
   function step() {
-    if (!paused) {
+    if (!paused && !inputFocused) {
       window.scrollBy(0, speed);
       const reachedBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
@@ -232,7 +235,13 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
     clearTimeout(pauseTemporarily._timer);
     pauseTemporarily._timer = setTimeout(() => {
       paused = false;
-    }, 1500);
+    }, 2000);
+  }
+
+  function trackInputFocus(event) {
+    if (!event.target.matches("input, textarea")) return;
+    inputFocused = event.type === "focusin" ||
+      (event.relatedTarget instanceof Element && event.relatedTarget.matches("input, textarea"));
   }
 
   function stop() {
@@ -244,11 +253,15 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
     }
     window.removeEventListener("wheel", pauseTemporarily);
     window.removeEventListener("touchstart", pauseTemporarily);
+    document.removeEventListener("focusin", trackInputFocus);
+    document.removeEventListener("focusout", trackInputFocus);
   }
 
   if (pauseOnInput) {
     window.addEventListener("wheel", pauseTemporarily, { passive: true });
     window.addEventListener("touchstart", pauseTemporarily, { passive: true });
+    document.addEventListener("focusin", trackInputFocus);
+    document.addEventListener("focusout", trackInputFocus);
   }
 
   rafId = requestAnimationFrame(step);

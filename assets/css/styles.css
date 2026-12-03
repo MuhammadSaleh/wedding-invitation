@@ -585,6 +585,13 @@ label.rsvp-label textarea {
   font-family: var(--multilingual-font);
 }
 
+label.rsvp-label input:-webkit-autofill,
+label.rsvp-label textarea:-webkit-autofill {
+  border-radius: inherit;
+  -webkit-box-shadow: 0 0 0px 1000px var(--cream) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
 label.rsvp-label textarea {
   resize: none;
   overflow: hidden;
