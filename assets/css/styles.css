@@ -372,10 +372,9 @@ button.wedding-link {
   color: var(--ink);
   padding: 20px;
   border-radius: 30px;
-  font-size: 16px;
+  font-size: 14px;
   font-family: inherit;
   font-weight: bold;
-  letter-spacing: 2px;
   display: flex;
   align-items: center;
   gap: 20px;

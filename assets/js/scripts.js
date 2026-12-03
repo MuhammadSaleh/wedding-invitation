@@ -56,7 +56,7 @@ introVideoWrapper?.addEventListener("click", (e) => {
 
     setTimeout(() => {
       introVideoWrapper.remove();
-      startAutoScroll({ speed: 0.5, pauseOnInput: true });
+      startAutoScroll({ speed: 2, pauseOnInput: true });
     }, 5000)
   }, 5000)
 }, { once: true });
@@ -132,6 +132,8 @@ function connectInstallPrompt() {
   ) {
     installButton.hidden = true;
     return;
+  } else {
+    installButton.hidden = false;
   }
 
   window.addEventListener("beforeinstallprompt", (event) => {
