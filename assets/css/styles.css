@@ -316,9 +316,6 @@ section.details-section {
   margin-top: 20px;
   z-index: 1;
   position: relative;
-  /* background-color: #fffaf5d1; */
-  /* border-radius: 20px; */
-  /* box-shadow: 0 0 40px #a37c7052; */
 }
 
 .details__info ul li {
@@ -362,9 +359,33 @@ section.details-section {
   font-weight: 600;
 }
 
+.details__cta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+a.wedding-link {
+  border: 1px solid var(--brown);
+  color: var(--ink);
+  padding: 20px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  margin: 0 auto;
+  flex-grow: 1;
+}
+
 /**/
 section.congts-section {
-  padding-top: 5vw;
+  padding: 10vw 0;
 }
 
 .congts__head {
@@ -377,6 +398,8 @@ section.congts-section {
   font-family: var(--head-font);
   font-size: 40px;
   margin-bottom: 0;
+  margin-top: 0;
+  font-weight: normal;
 }
 
 
@@ -406,6 +429,10 @@ li.congts__item {
   background-color: var(--cream);
   padding: 10px;
   border-radius: 20px;
+}
+
+li.congts__item:last-of-type {
+  margin-bottom: 0;
 }
 
 span.congts__avatar {
@@ -529,8 +556,7 @@ a.upload__btn:active {
 label.rsvp-label {
   display: flex;
   background-color: var(--cream);
-  border-radius: 100px;
-  align-items: center;
+  border-radius: 30px;
   padding-inline-start: 30px;
   margin-bottom: 20px;
   color: var(--brown);
@@ -544,10 +570,12 @@ label.rsvp-label textarea {
   flex-grow: 1;
   outline: none;
   font: inherit;
+  font-family: var(--multilingual-font);
 }
 
 label.rsvp-label textarea {
-  resize: vertical;
+  resize: none;
+  overflow: hidden;
   border-radius: 20px;
 }
 
@@ -577,6 +605,8 @@ form.reserve__form h2 {
 label.rsvp-label b {
   white-space: nowrap;
   flex-shrink: 0;
+  padding-top: 20px;
+  width: 75px;
 }
 
 form.reserve__form p {

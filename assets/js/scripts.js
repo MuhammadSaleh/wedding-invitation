@@ -119,6 +119,17 @@ function createMessageItem(record) {
 function connectRsvpForm() {
   const form = document.querySelector("#rsvp-form");
   const status = form?.querySelector(".rsvp-status");
+  const messageField = form?.querySelector('textarea[name="message"]');
+
+  const resizeMessageField = () => {
+    if (!messageField) return;
+
+    messageField.style.height = "auto";
+    messageField.style.height = `${messageField.scrollHeight}px`;
+  };
+
+  messageField?.addEventListener("input", resizeMessageField);
+  resizeMessageField();
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -148,6 +159,7 @@ function connectRsvpForm() {
       });
       status.textContent = languageMessages["rsvp-success-message"] || "Thank you for your RSVP!";
       form.reset();
+      resizeMessageField();
     } catch (error) {
       console.error("Unable to submit RSVP:", error);
       status.textContent = languageMessages["rsvp-error-message"] || "There was an error submitting your RSVP.";
