@@ -32,6 +32,7 @@ listenForApprovedMessages();
 
 // initSlideshow();
 startAnimation();
+startFallingDecorations();
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -275,6 +276,56 @@ function startAnimation() {
   applyAnimation("span.invt-date", "fadeInUp");
   applyAnimation(".invt-portrait", "fadeIn");
 }
+
+function startFallingDecorations() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const hero = document.querySelector(".hero-section");
+  if (!hero) return;
+
+  const layer = document.createElement("div");
+  const colors = [
+    { fill: "#e9c3b8", vein: "#c99890" },
+    { fill: "#d98f94", vein: "#a95a68" }
+  ];
+  const particleCount = 14;
+  layer.className = "falling-decorations";
+  layer.setAttribute("aria-hidden", "true");
+  hero.append(layer);
+
+  function addParticle() {
+    const particle = document.createElement("span");
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const width = 9 + Math.random() * 10;
+    const duration = 12 + Math.random() * 8;
+    const petal = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const body = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const vein = document.createElementNS("http://www.w3.org/2000/svg", "path");
+
+    particle.className = "falling-decoration";
+    petal.setAttribute("viewBox", "0 0 20 28");
+    petal.setAttribute("width", "100%");
+    petal.setAttribute("height", "100%");
+    body.setAttribute("d", "M10 0C18 6 20 18 10 28 0 18 2 6 10 0Z");
+    body.setAttribute("fill", color.fill);
+    vein.setAttribute("d", "M10 3C14 9 14 19 10 26");
+    vein.setAttribute("fill", "none");
+    vein.setAttribute("stroke", color.vein);
+    vein.setAttribute("stroke-width", "1");
+    petal.append(body, vein);
+    particle.append(petal);
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.width = `${width}px`;
+    particle.style.height = `${width * 1.4}px`;
+    particle.style.setProperty("--fall-duration", `${duration}s`);
+    particle.style.setProperty("--sway", `${20 + Math.random() * 25}px`);
+    particle.style.animationDelay = `${-Math.random() * duration}s`;
+    layer.append(particle);
+  }
+
+  for (let index = 0; index < particleCount; index += 1) addParticle();
+}
+
 function applyAnimation(nodes, animation) {
   try {
     document.querySelectorAll(nodes).forEach(el => el.style.animationName = animation);
