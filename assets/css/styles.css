@@ -46,6 +46,12 @@ body.no-overflow {
   overflow: hidden;
 }
 
+.main-container {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+}
+
 .wrapper {
   width: 90%;
   margin: 0 auto;
@@ -55,24 +61,16 @@ body.no-overflow {
 .intro-video {
   position: fixed;
   top: 0;
-  left: 0;
+  left: 50%;
   width: 100%;
+  max-width: 768px;
   height: 100%;
   z-index: 9999;
   cursor: pointer;
   transition: 3s;
   background: #ebd6d2;
-}
-
-.intro-video:before,
-.intro-video:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 6px;
-  height: 100vh;
-  background: #ebd6d2;
-  z-index: 1;
+  transform: translateX(-50%);
+  overflow: hidden;
 }
 
 .intro-video:before {
@@ -88,6 +86,7 @@ body.no-overflow {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.1);
 }
 
 .fade-out {
@@ -310,6 +309,7 @@ section.details-section {
   padding: 0;
   margin: 0;
   padding: 20px;
+  margin-bottom: 30px;
 }
 
 .details__info {
@@ -319,7 +319,7 @@ section.details-section {
 }
 
 .details__info ul li {
-  margin-bottom: 50px;
+  margin-bottom: 30px;
   /* Group 7 */
   display: flex;
   gap: 10px;
@@ -714,5 +714,40 @@ button.rsvp-option.rsvp-no {
 @media (prefers-reduced-motion: reduce) {
   .falling-decoration {
     display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  img.invt-ayah {
+    width: 384px;
+  }
+
+  p.invt-msg {
+    font-size: 34.56px;
+    padding: 0 122.88px;
+  }
+
+  .invt-names {
+    padding: 0 122.88px;
+  }
+
+  .invt__wrapper {
+    padding-top: 230.4px;
+  }
+
+  .invt-portrait {
+    margin-top: 38.4px;
+  }
+
+  .invt-portrait img {
+    max-height: 768px;
+  }
+
+  section.congts-section {
+    padding: 76.8px 0;
+  }
+
+  section.reserve-section {
+    padding: 61.44px 0;
   }
 }
