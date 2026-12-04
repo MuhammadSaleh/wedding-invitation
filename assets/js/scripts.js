@@ -17,7 +17,8 @@ let languageMessages = {};
 
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') || 'en';
-const audio = new Audio(`./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`)
+const musicUrl = `./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`;
+let audioContext;
 
 
 
@@ -37,7 +38,13 @@ listenForApprovedMessages();
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
 
-introVideoWrapper?.addEventListener("click", (e) => {
+introVideoWrapper?.addEventListener("click", () => {
+  audioContext = new AudioContext();
+  audioContext.resume().catch((error) => {
+    console.error("Unable to start background audio:", error);
+  });
+  observeWindowVisibilityChange();
+
   introVideo.play();
 
   setTimeout(() => {
@@ -45,12 +52,10 @@ introVideoWrapper?.addEventListener("click", (e) => {
 
     introVideoWrapper.classList.add('fade-out');
 
-    audio.play();
-    audio.loop = true;
+    startBackgroundMusic();
 
     // initSlideshow();
     startAnimation();
-    observeWindowVisibilityChange();
     startFallingDecorations();
 
 
@@ -60,6 +65,24 @@ introVideoWrapper?.addEventListener("click", (e) => {
     }, 5000)
   }, 5000)
 }, { once: true });
+
+async function startBackgroundMusic() {
+  try {
+    const response = await fetch(musicUrl);
+    if (!response.ok) {
+      throw new Error(`Music request failed with status ${response.status}`);
+    }
+
+    const musicBuffer = await audioContext.decodeAudioData(await response.arrayBuffer());
+    const musicSource = audioContext.createBufferSource();
+    musicSource.buffer = musicBuffer;
+    musicSource.loop = true;
+    musicSource.connect(audioContext.destination);
+    musicSource.start();
+  } catch (error) {
+    console.error("Unable to play background music:", error);
+  }
+}
 
 
 // Localizing
@@ -341,15 +364,12 @@ function applyAnimation(nodes, animation) {
 
 
 function observeWindowVisibilityChange() {
-  document.addEventListener("visibilitychange", async () => {
-    if (document.hidden && !audio.paused) {
-      audio.pause();
-    } else if (!document.hidden && audio.paused) {
-      try {
-        await audio.play();
-      } catch (e) {
-        console.log("Error resuming audio:", e);
-      }
-    }
+  document.addEventListener("visibilitychange", () => {
+    const stateChange = document.hidden
+      ? audioContext.suspend()
+      : audioContext.resume();
+    stateChange.catch((error) => {
+      console.error("Unable to update background audio state:", error);
+    });
   });
 }
