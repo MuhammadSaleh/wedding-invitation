@@ -12,6 +12,7 @@ html {
   --cream: #fffaf5;
   --gold: #695838;
   --brown: #A37C70;
+  --green: #7aff80;
 }
 
 html[lang='ar'] {
@@ -534,7 +535,7 @@ section.upload-section {
   background-color: var(--cream);
 }
 
-a.upload__btn {
+.upload__btn {
   border: 1px solid var(--brown);
   color: var(--ink);
   width: 70%;
@@ -551,10 +552,125 @@ a.upload__btn {
   text-decoration: none;
   transition: all 0.2s ease-in-out;
   margin: 0 auto;
+  cursor: pointer;
 }
 
-a.upload__btn:active {
+.upload__btn:active {
   transform: scale(.9);
+}
+
+.uploading-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.uploading-thumb {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #d9c8bd;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.uploading-thumb__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  background: #f0e3da;
+}
+
+.uploading-thumb__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploading-thumb__progress,
+.uploading-thumb__complete {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.uploading-thumb__progress {
+  display: none;
+  overflow: visible;
+  padding: 3px;
+  background: #292521bf;
+  transform: rotate(-90deg);
+}
+
+.uploading-thumb[data-state="uploading"] .uploading-thumb__progress {
+  display: block;
+}
+
+.uploading-thumb__progress-track,
+.uploading-thumb__progress-value {
+  fill: none;
+  stroke-width: 3;
+}
+
+.uploading-thumb__progress-track {
+  stroke: #ffffff70;
+}
+
+.uploading-thumb__progress-value {
+  stroke: #fff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 160ms linear;
+}
+
+.uploading-thumb__complete {
+  display: none;
+  place-items: center;
+  background: #23844d;
+  box-shadow: 0 1px 6px #0008;
+}
+
+.uploading-thumb[data-state="complete"] .uploading-thumb__complete {
+  display: grid;
+}
+
+.uploading-thumb__complete svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uploading-thumb__name,
+.uploading-thumb__status {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: monospace;
+}
+
+.uploading-thumb__name {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.uploading-thumb__status {
+  min-height: 1.4em;
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.uploading-thumb[data-state="failed"] .uploading-thumb__status {
+  color: #db0000;
 }
 
 .line {

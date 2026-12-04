@@ -42,11 +42,11 @@
 	<link rel="preload" href="./assets/sounds/music-4.mp3" as="audio" type="audio/mpeg">
 	<link rel="preload" href="./assets/sounds/music-5.mp3" as="audio" type="audio/mpeg">
 </head>
+<!-- <body class="no-overflow"> -->
 
-<body class="no-overflow">
-	<!-- <body> -->
+<body>
 	<div class="main-container">
-		<div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div>
+		<!-- <div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div> -->
 		<section class="hero-section" id="#Invitation">
 			<div class="invt__back"></div>
 			<div class="invt__wrapper">
@@ -163,10 +163,12 @@
 					<p data-lang="upload-details-description"></p>
 					<img class="line" src="./assets/images/line.svg" alt="line">
 				</div>
-				<a href="https://eventpixel.app/event/dimu/upload" class="upload__btn" target="_blank" rel="noopener noreferrer">
+				<label href="https://eventpixel.app/event/dimu/upload" class="upload__btn" target="_blank" rel="noopener noreferrer">
 					<img src="./assets/images/photo-camera.svg" alt="logo" height="30">
 					<span data-lang="upload-details-button"></span>
-				</a>
+					<input type="file" id="file-input" accept=".png,.jpg,.jpeg,.heic,.heif" multiple hidden>
+				</label>
+				<div class="uploading-thumbs"></div>
 			</div>
 		</section>
 		<section class="footer">

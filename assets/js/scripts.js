@@ -373,3 +373,178 @@ function observeWindowVisibilityChange() {
     });
   });
 }
+
+
+
+let heicConverterPromise;
+
+function loadHeicConverter() {
+  if (typeof window.heic2any === "function") return Promise.resolve(window.heic2any);
+  if (!heicConverterPromise) {
+    heicConverterPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+      script.onload = () => typeof window.heic2any === "function"
+        ? resolve(window.heic2any)
+        : reject(new Error("HEIC converter did not load"));
+      script.onerror = () => reject(new Error("Unable to load HEIC converter"));
+      document.head.append(script);
+    });
+  }
+  return heicConverterPromise;
+}
+
+function isHeicFile(file) {
+  return /\.(heic|heif)$/i.test(file.name) || /^image\/hei[cf]/i.test(file.type);
+}
+
+async function convertHeicToJpeg(file) {
+  const heic2any = await loadHeicConverter();
+  const converted = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
+  const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+  if (!(jpegBlob instanceof Blob)) throw new Error("HEIC conversion returned no image");
+
+  const filename = file.name.replace(/\.[^.]*$/, "") || file.name;
+  return new File([jpegBlob], `${filename}.jpg`, {
+    type: "image/jpeg",
+    lastModified: file.lastModified
+  });
+}
+
+document.getElementById("file-input").addEventListener("change", async (event) => {
+  const files = event.target.files;
+  if (!files || files.length === 0) return;
+
+  await Promise.all(Array.from(files, async (file) => {
+    const thumbnail = createUploadThumbnail(file);
+
+    try {
+      if (isHeicFile(file)) setUploadState(thumbnail, "preparing");
+      else setUploadPreview(thumbnail, file);
+
+      const uploadFile = isHeicFile(file) ? await convertHeicToJpeg(file) : file;
+      if (uploadFile !== file) setUploadPreview(thumbnail, uploadFile);
+
+      setUploadProgress(thumbnail, 0);
+      const result = await uploadPhotoToDrive(
+        uploadFile,
+        "http://127.0.0.1:8787/upload",
+        (percent) => setUploadProgress(thumbnail, percent)
+      );
+      setUploadState(thumbnail, "complete");
+      console.log("Photo uploaded successfully:", result);
+    } catch (error) {
+      setUploadState(thumbnail, "failed");
+      console.error("Error uploading photo:", error);
+    }
+  }));
+});
+
+function createUploadThumbnail(file) {
+  const container = document.querySelector(".uploading-thumbs");
+  const item = document.createElement("div");
+  const media = document.createElement("div");
+  const preview = document.createElement("img");
+  const filename = document.createElement("span");
+  const progress = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const track = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  const progressStroke = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  const complete = document.createElement("span");
+  const checkmark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const checkmarkPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const status = document.createElement("span");
+
+  item.className = "uploading-thumb";
+  media.className = "uploading-thumb__media";
+  preview.className = "uploading-thumb__preview";
+  preview.alt = "";
+  preview.setAttribute("aria-hidden", "true");
+  filename.className = "uploading-thumb__name";
+  filename.textContent = file.name;
+  progress.classList.add("uploading-thumb__progress");
+  progress.setAttribute("viewBox", "0 0 36 36");
+  progress.setAttribute("aria-hidden", "true");
+  track.setAttribute("cx", "18");
+  track.setAttribute("cy", "18");
+  track.setAttribute("r", "15");
+  track.classList.add("uploading-thumb__progress-track");
+  progressStroke.setAttribute("cx", "18");
+  progressStroke.setAttribute("cy", "18");
+  progressStroke.setAttribute("r", "15");
+  progressStroke.setAttribute("pathLength", "100");
+  progressStroke.setAttribute("stroke-dasharray", "100 100");
+  progressStroke.setAttribute("stroke-dashoffset", "100");
+  progressStroke.classList.add("uploading-thumb__progress-value");
+  progress.append(track, progressStroke);
+  complete.className = "uploading-thumb__complete";
+  complete.setAttribute("aria-hidden", "true");
+  checkmark.setAttribute("viewBox", "0 0 24 24");
+  checkmarkPath.setAttribute("d", "m5 12 4.5 4.5L19 7");
+  checkmark.append(checkmarkPath);
+  complete.append(checkmark);
+  media.append(preview, progress, complete);
+  status.className = "uploading-thumb__status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  item.append(media, filename, status);
+  container?.append(item);
+
+  return { item, preview, progress: progressStroke, status };
+}
+
+function setUploadPreview(thumbnail, file) {
+  if (!file.type.startsWith("image/")) return;
+  thumbnail.preview.src = URL.createObjectURL(file);
+}
+
+function setUploadState(thumbnail, state) {
+  const messages = {
+    preparing: "upload-progress-preparing",
+    complete: "upload-progress-complete",
+    failed: "upload-progress-failed"
+  };
+  thumbnail.item.dataset.state = state;
+  thumbnail.status.textContent = languageMessages[messages[state]] || state;
+  if (state === "complete") thumbnail.progress.setAttribute("stroke-dashoffset", "0");
+}
+
+function setUploadProgress(thumbnail, percent) {
+  const roundedPercent = Math.round(percent);
+  thumbnail.item.dataset.state = "uploading";
+  thumbnail.progress.setAttribute("stroke-dashoffset", String(100 - roundedPercent));
+  thumbnail.status.textContent = `${languageMessages["upload-progress-uploading"] || "Uploading"} ${roundedPercent.toLocaleString(lang)}%`;
+}
+
+
+
+
+function uploadPhotoToDrive(file, workerEndpoint, onProgress) {
+  const formData = new FormData();
+  formData.append("photo", file);
+
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open("POST", workerEndpoint);
+    request.upload.addEventListener("progress", (event) => {
+      if (event.lengthComputable) onProgress((event.loaded / event.total) * 100);
+    });
+    request.addEventListener("load", () => {
+      let payload;
+      try {
+        payload = JSON.parse(request.responseText);
+      } catch {
+        reject(new Error("Invalid server response"));
+        return;
+      }
+
+      if (request.status < 200 || request.status >= 300) {
+        reject(new Error(payload.error || "Upload failed"));
+        return;
+      }
+      resolve(payload);
+    });
+    request.addEventListener("error", () => reject(new Error("Network error during upload")));
+    request.addEventListener("abort", () => reject(new Error("Upload was cancelled")));
+    request.send(formData);
+  });
+}
