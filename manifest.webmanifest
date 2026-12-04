@@ -1,11 +1,11 @@
 {
   "name": "Muhammad & Dina Wedding Invitation",
-  "short_name": "Muhammad & Dina",
+  "short_name": "Mu & Dina",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F0E3DA",
-  "theme_color": "#F0E3DA",
+  "theme_color": "#B83335",
   "icons": [
     {
       "src": "./assets/images/favicon.svg",
