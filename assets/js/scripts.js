@@ -11,6 +11,9 @@ const firebaseConfig = {
   appId: "1:857124892462:web:114eb7563e8295569094bf"
 };
 
+const uploadingWorkerEndpoint = "https://wedding-invitation.ms-404e.workers.dev/upload";
+// const uploadingWorkerEndpoint = "http://127.0.0.1:8787/upload";
+
 const firebaseApp = initializeApp(firebaseConfig);
 const database = getDatabase(firebaseApp);
 let languageMessages = {};
@@ -31,9 +34,6 @@ connectRsvpForm();
 connectInstallPrompt();
 listenForApprovedMessages();
 
-// initSlideshow();
-// startAnimation();
-// startFallingDecorations();
 
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
@@ -54,7 +54,6 @@ introVideoWrapper?.addEventListener("click", () => {
 
     startBackgroundMusic();
 
-    // initSlideshow();
     startAnimation();
     startFallingDecorations();
 
@@ -428,7 +427,7 @@ document.getElementById("file-input").addEventListener("change", async (event) =
       setUploadProgress(thumbnail, 0);
       const result = await uploadPhotoToDrive(
         uploadFile,
-        "http://127.0.0.1:8787/upload",
+        uploadingWorkerEndpoint,
         (percent) => setUploadProgress(thumbnail, percent)
       );
       setUploadState(thumbnail, "complete");
