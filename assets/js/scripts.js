@@ -20,7 +20,7 @@ let languageMessages = {};
 
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') || 'en';
-const musicUrl = `./assets/sounds/music-${Math.round(Math.random() * 5) + 1}.mp3`;
+const musicUrl = `./assets/sounds/music-${Math.round(Math.random() * 4) + 1}.mp3`;
 let audioContext;
 
 
