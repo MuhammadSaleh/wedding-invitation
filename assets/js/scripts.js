@@ -38,7 +38,7 @@ listenForApprovedMessages();
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
 
-introVideoWrapper?.addEventListener("click", () => {
+introVideoWrapper?.addEventListener("click", async () => {
   audioContext = new AudioContext();
   audioContext.resume().catch((error) => {
     console.error("Unable to start background audio:", error);
@@ -46,38 +46,38 @@ introVideoWrapper?.addEventListener("click", () => {
   observeWindowVisibilityChange();
 
   introVideo.play();
+  const music = await fetchBackgroundMusic();
 
   setTimeout(() => {
     document.body.classList.remove("no-overflow");
 
     introVideoWrapper.classList.add('fade-out');
 
-    startBackgroundMusic();
-
     startAnimation();
     startFallingDecorations();
-
+    music.start()
 
     setTimeout(() => {
       introVideoWrapper.remove();
-      startAutoScroll({ speed: 3, pauseOnInput: true });
+      startAutoScroll({ speed: 1, pauseOnInput: true });
     }, 5000)
-  }, 5000)
+  }, 5000);
+
+
 }, { once: true });
 
-async function startBackgroundMusic() {
+async function fetchBackgroundMusic() {
   try {
     const response = await fetch(musicUrl);
     if (!response.ok) {
       throw new Error(`Music request failed with status ${response.status}`);
     }
-
     const musicBuffer = await audioContext.decodeAudioData(await response.arrayBuffer());
     const musicSource = audioContext.createBufferSource();
     musicSource.buffer = musicBuffer;
     musicSource.loop = true;
     musicSource.connect(audioContext.destination);
-    musicSource.start();
+    return musicSource;
   } catch (error) {
     console.error("Unable to play background music:", error);
   }
@@ -230,10 +230,12 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
   let rafId = null;
   let paused = false;
   let inputFocused = false;
+  let lastTimestamp = null;
 
-  function step() {
+  function step(timestamp) {
     if (!paused && !inputFocused) {
-      window.scrollBy(0, speed);
+      const elapsed = lastTimestamp === null ? 1000 / 60 : Math.min(timestamp - lastTimestamp, 100);
+      window.scrollBy(0, speed * elapsed / (1000 / 60));
       const reachedBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
       if (reachedBottom) {
@@ -241,6 +243,7 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
         return;
       }
     }
+    lastTimestamp = timestamp;
     rafId = requestAnimationFrame(step);
   }
 
@@ -270,7 +273,10 @@ function startAutoScroll({ speed = 2, pauseOnInput = true } = {}) {
     window.removeEventListener("touchstart", pauseTemporarily);
     document.removeEventListener("focusin", trackInputFocus);
     document.removeEventListener("focusout", trackInputFocus);
+    document.documentElement.classList.remove("auto-scrolling");
   }
+
+  document.documentElement.classList.add("auto-scrolling");
 
   if (pauseOnInput) {
     window.addEventListener("wheel", pauseTemporarily, { passive: true });

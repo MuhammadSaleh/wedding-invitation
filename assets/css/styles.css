@@ -6,6 +6,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.auto-scrolling {
+  scroll-behavior: auto;
+}
+
 :root {
   --ink: #2f2b28;
   --rose: #B83335;
