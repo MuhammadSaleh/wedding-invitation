@@ -142,3 +142,4 @@ out
 firebase.json
 database.rules.json
 /backend
+/frontend
