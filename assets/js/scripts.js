@@ -19,9 +19,15 @@ const database = getDatabase(firebaseApp);
 let languageMessages = {};
 
 const params = new URLSearchParams(location.search);
-const lang = params.get('lang') || 'en';
+const supportedLanguages = ['ar', 'en'];
+const deviceLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language || 'en'])
+  .map((language) => language.split('-')[0].toLowerCase())
+  .find((language) => supportedLanguages.includes(language)) || 'en';
+let lang = supportedLanguages.includes(params.get('lang')) ? params.get('lang') : deviceLanguage;
 const musicUrl = `./assets/sounds/music-${Math.round(Math.random() * 4) + 1}.mp3`;
 let audioContext;
+let localizationRequest = 0;
+let countdownIntervalId = null;
 
 
 
@@ -30,6 +36,7 @@ window.scrollTo({ top: 0 });
 
 // Initialize the app
 localize();
+connectLanguageSwitcher();
 connectRsvpForm();
 connectInstallPrompt();
 listenForApprovedMessages();
@@ -85,20 +92,39 @@ async function fetchBackgroundMusic() {
 
 
 // Localizing
-function localize() {
-  fetch(`./languages/${lang}.json`).then(r => r.text()).then(localizeTexts);
+function localize(selectedLanguage = lang) {
+  lang = selectedLanguage;
+  const request = ++localizationRequest;
   document.documentElement.lang = lang;
-  document.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  fetch(`./languages/${lang}.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Language request failed with status ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      if (request === localizationRequest) localizeTexts(data);
+    })
+    .catch((error) => console.error("Unable to load language:", error));
 }
 
 function localizeTexts(data) {
-  data = JSON.parse(data);
   languageMessages = data;
   connectCountdown();
   document.querySelectorAll('[data-lang]').forEach((node) => {
     const langkey = node.getAttribute('data-lang');
-    node.innerText = data[langkey];
+    if (data[langkey] !== undefined) node.textContent = data[langkey];
   })
+}
+
+function connectLanguageSwitcher() {
+  const button = document.querySelector(".language-switch");
+  if (!button) return;
+
+  button.addEventListener("click", () => {
+    const nextLanguage = lang === "ar" ? "en" : "ar";
+    localize(nextLanguage);
+  });
 }
 
 function listenForApprovedMessages() {
@@ -387,6 +413,8 @@ let heicConverterPromise;
 function connectCountdown() {
   const countdown = document.querySelector(".countdown");
   if (!countdown) return;
+  if (countdownIntervalId !== null) clearInterval(countdownIntervalId);
+  countdown.replaceChildren();
 
   const targetTime = new Date("2026-12-26T19:00:00+02:00").getTime();
   const labels = ["countdown-days", "countdown-hours", "countdown-minutes", "countdown-seconds"]
@@ -410,12 +438,12 @@ function connectCountdown() {
   countdown.setAttribute("role", "timer");
   countdown.setAttribute("aria-label", languageMessages["countdown-aria-label"]);
 
-  let intervalId;
   function updateCountdown() {
     const remaining = targetTime - Date.now();
     if (remaining <= 0) {
       countdown.textContent = languageMessages["countdown-started"];
-      clearInterval(intervalId);
+      clearInterval(countdownIntervalId);
+      countdownIntervalId = null;
       return;
     }
 
@@ -431,7 +459,7 @@ function connectCountdown() {
     });
   }
 
-  intervalId = setInterval(updateCountdown, 1000);
+  countdownIntervalId = setInterval(updateCountdown, 1000);
   updateCountdown();
 }
 
