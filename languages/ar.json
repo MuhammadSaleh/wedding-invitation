@@ -15,6 +15,12 @@
     "wedding-location-label": "مكان الحفل",
     "wedding-location-value": "قاعة جاردن بلازا بجزيرة المعادي",
     "wedding-location-link-text": "عرض على الخريطة",
+    "countdown-days": "يوم",
+    "countdown-hours": "ساعة",
+    "countdown-minutes": "دقيقة",
+    "countdown-seconds": "ثانية",
+    "countdown-aria-label": "الوقت المتبقي حتى الزفاف",
+    "countdown-started": "بدأ الاحتفال!",
     "save-calendar-link-text": "أحفظ التاريخ",
     "add-to-home-screen": "أضف إلى الشاشة الرئيسية",
     "thank-you": "شكرًا لك!",
@@ -40,6 +46,6 @@
     "rsvp-error-message": "حدث خطأ أثناء إرسال تأكيد الحضور. يرجى المحاولة مرة أخرى لاحقًا.",
     "messages-head": "رسائل التهنئة",
     "messages-loading": "جارٍ تحميل الرسائل...",
-    "messages-empty": "لا توجد رسائل معتمدة حتى الآن.",
+    "messages-empty": "لا توجد رسائل حتى الآن!",
     "messages-error": "تعذر تحميل الرسائل الآن."
 }

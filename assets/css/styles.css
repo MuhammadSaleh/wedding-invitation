@@ -310,18 +310,66 @@ section.details-section {
   margin-top: 30px;
 }
 
+.details__venue {
+  position: relative;
+}
+
+.details__venue img {
+  border-radius: 20px;
+}
+
+.countdown__timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  text-align: center;
+  color: #ffffff;
+  position: absolute;
+  top: 0;
+  width: 90%;
+  inset-inline-start: 5%;
+}
+
+.countdown__unit {
+  display: grid;
+  gap: 2px;
+  padding: 20px 5px;
+  background: #fffaf545;
+  border-radius: 15px;
+  backdrop-filter: blur(21px);
+}
+
+.countdown__value {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.countdown__label {
+  color: var(--cream);
+  font-size: 13px;
+}
+
+.details__wrapper {
+  margin-top: 30px;
+}
+
 .details__info ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  padding: 20px;
-  margin-bottom: 30px;
+  padding: 30px 20px;
 }
 
 .details__info {
   margin-top: 20px;
   z-index: 1;
   position: relative;
+}
+
+.details__info .line:last-of-type {
+  transform: scaleY(-1);
 }
 
 .details__info ul li {
@@ -369,6 +417,7 @@ section.details-section {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+  margin-top: 20px;
 }
 
 a.wedding-link,

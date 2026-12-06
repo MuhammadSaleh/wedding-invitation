@@ -42,11 +42,11 @@
 	<link rel="preload" href="./assets/sounds/music-4.mp3" as="audio" type="audio/mpeg">
 	<link rel="preload" href="./assets/sounds/music-5.mp3" as="audio" type="audio/mpeg">
 </head>
-<body class="no-overflow">
+<!-- <body class="no-overflow"> -->
 
-<!-- <body> -->
+<body>
 	<div class="main-container">
-		<div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div>
+		<!-- <div class="intro-video"><video src="./assets/images/intro.mp4" playsinline></video></div> -->
 		<section class="hero-section" id="#Invitation">
 			<div class="invt__back"></div>
 			<div class="invt__wrapper">
@@ -73,49 +73,53 @@
 			</div>
 		</section>
 		<section class="details-section">
-			<div class="details__head">
-				<h2 data-lang="wedding-details-head"></h2>
-				<p data-lang="wedding-details-description">.</p>
-				<img src="./assets/images/line.svg" alt="line">
-			</div>
-			<div class="details__venue">
-				<img src="./assets/images/venue-1.jpg" alt="venue-1" width="100%">
-			</div>
-			<div class="wrapper details__wrapper">
-				<div class="details__info">
-					<ul>
-						<li>
-							<img src="./assets/images/calendar-lines.svg" alt="Date" height="20" aria-hidden="true">
-							<b data-lang="wedding-date-label"></b>
-							<i></i>
-							<p data-lang="wedding-date-value"></p>
-						</li>
-						<li>
-							<img src="./assets/images/clock.svg" alt="Time" height="20" aria-hidden="true">
-							<b data-lang="wedding-time-label"></b>
-							<i></i>
-							<p data-lang="wedding-time-value"></p>
-						</li>
-						<li>
-							<img src="./assets/images/marker.svg" alt="Location" height="20" aria-hidden="true">
-							<b data-lang="wedding-location-label"></b>
-							<i></i>
-							<p data-lang="wedding-location-value"></p>
-						</li>
-					</ul>
-					<div class="details__cta">
-						<a class="wedding-link save-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding%20of%20Muhammad%20%26%20Dina&amp;dates=20261226T190000/20261226T230000&amp;ctz=Africa%2FCairo&amp;details=Join%20us%20to%20celebrate%20the%20wedding%20of%20Muhammad%20and%20Dina.&amp;location=Garden%20Plaza%20Hall%2C%20Maadi%20Island" target="_blank" rel="noopener noreferrer">
-							<img src="./assets/images/save-calendar.svg" alt="calendar" height="30">
-							<span data-lang="save-calendar-link-text"></span>
-						</a>
-						<a class="wedding-link venue-link" href="https://maps.app.goo.gl/paCzm5Q1eorRrmxM6" target="_blank" rel="noopener noreferrer">
-							<img src="./assets/images/venue-map.svg" alt="location" height="30">
-							<span data-lang="wedding-location-link-text"></span>
-						</a>
-						<button class="wedding-link install-app-button hide" type="button">
-							<img src="./assets/images/dating-app.svg" alt="" height="30" aria-hidden="true">
-							<span data-lang="add-to-home-screen"></span>
-						</button>
+			<div class="wrapper">
+				<div class="details__head">
+					<h2 data-lang="wedding-details-head"></h2>
+					<p data-lang="wedding-details-description">.</p>
+				</div>
+				<div class="details__venue">
+					<img src="./assets/images/venue-1.jpg" alt="venue-1" width="100%">
+					<div class="countdown"></div>
+				</div>
+				<div class="details__wrapper">
+					<div class="details__info">
+						<img src="./assets/images/line.svg" alt="line" class="line">
+						<ul>
+							<li>
+								<img src="./assets/images/calendar-lines.svg" alt="Date" height="20" aria-hidden="true">
+								<b data-lang="wedding-date-label"></b>
+								<i></i>
+								<p data-lang="wedding-date-value"></p>
+							</li>
+							<li>
+								<img src="./assets/images/clock.svg" alt="Time" height="20" aria-hidden="true">
+								<b data-lang="wedding-time-label"></b>
+								<i></i>
+								<p data-lang="wedding-time-value"></p>
+							</li>
+							<li>
+								<img src="./assets/images/marker.svg" alt="Location" height="20" aria-hidden="true">
+								<b data-lang="wedding-location-label"></b>
+								<i></i>
+								<p data-lang="wedding-location-value"></p>
+							</li>
+						</ul>
+						<img src="./assets/images/line.svg" alt="line" class="line">
+						<div class="details__cta">
+							<a class="wedding-link save-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding%20of%20Muhammad%20%26%20Dina&amp;dates=20261226T190000/20261226T230000&amp;ctz=Africa%2FCairo&amp;details=Join%20us%20to%20celebrate%20the%20wedding%20of%20Muhammad%20and%20Dina.&amp;location=Garden%20Plaza%20Hall%2C%20Maadi%20Island" target="_blank" rel="noopener noreferrer">
+								<img src="./assets/images/save-calendar.svg" alt="calendar" height="30">
+								<span data-lang="save-calendar-link-text"></span>
+							</a>
+							<a class="wedding-link venue-link" href="https://maps.app.goo.gl/paCzm5Q1eorRrmxM6" target="_blank" rel="noopener noreferrer">
+								<img src="./assets/images/venue-map.svg" alt="location" height="30">
+								<span data-lang="wedding-location-link-text"></span>
+							</a>
+							<button class="wedding-link install-app-button hide" type="button">
+								<img src="./assets/images/dating-app.svg" alt="" height="30" aria-hidden="true">
+								<span data-lang="add-to-home-screen"></span>
+							</button>
+						</div>
 					</div>
 				</div>
 			</div>

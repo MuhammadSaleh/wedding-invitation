@@ -15,6 +15,12 @@
     "wedding-location-label": "Venue",
     "wedding-location-value": "Garden Plaza Hall, Maadi Island",
     "wedding-location-link-text": "VIEW LOCATION",
+    "countdown-days": "Days",
+    "countdown-hours": "Hours",
+    "countdown-minutes": "Minutes",
+    "countdown-seconds": "Seconds",
+    "countdown-aria-label": "Time remaining until the wedding",
+    "countdown-started": "The celebration has begun!",
     "add-to-home-screen": "ADD TO HOME SCREEN",
     "save-calendar-link-text": "SAVE THE DATE",
     "thank-you": "Thank You!",
@@ -38,8 +44,8 @@
     "rsvp-submit-button": "Submit RSVP",
     "rsvp-success-message": "Thank you for your RSVP! We look forward to celebrating with you.",
     "rsvp-error-message": "There was an error submitting your RSVP. Please try again later.",
-    "messages-head": "Guest Book",
+    "messages-head": "Guestbook",
     "messages-loading": "Loading messages...",
-    "messages-empty": "No approved messages yet.",
+    "messages-empty": "No messages yet!",
     "messages-error": "Unable to load messages right now."
 }

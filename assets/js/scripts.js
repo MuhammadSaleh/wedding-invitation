@@ -94,6 +94,7 @@ function localize() {
 function localizeTexts(data) {
   data = JSON.parse(data);
   languageMessages = data;
+  connectCountdown();
   document.querySelectorAll('[data-lang]').forEach((node) => {
     const langkey = node.getAttribute('data-lang');
     node.innerText = data[langkey];
@@ -382,6 +383,57 @@ function observeWindowVisibilityChange() {
 
 
 let heicConverterPromise;
+
+function connectCountdown() {
+  const countdown = document.querySelector(".countdown");
+  if (!countdown) return;
+
+  const targetTime = new Date("2026-12-26T19:00:00+02:00").getTime();
+  const labels = ["countdown-days", "countdown-hours", "countdown-minutes", "countdown-seconds"]
+    .map((key) => languageMessages[key]);
+  const units = labels.map((label) => {
+    const item = document.createElement("div");
+    const value = document.createElement("span");
+    const name = document.createElement("small");
+
+    item.className = "countdown__unit";
+    value.className = "countdown__value";
+    name.className = "countdown__label";
+    name.textContent = label;
+    item.append(value, name);
+    countdown.append(item);
+
+    return value;
+  });
+
+  countdown.classList.add("countdown__timer");
+  countdown.setAttribute("role", "timer");
+  countdown.setAttribute("aria-label", languageMessages["countdown-aria-label"]);
+
+  let intervalId;
+  function updateCountdown() {
+    const remaining = targetTime - Date.now();
+    if (remaining <= 0) {
+      countdown.textContent = languageMessages["countdown-started"];
+      clearInterval(intervalId);
+      return;
+    }
+
+    const seconds = Math.floor(remaining / 1000);
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor((seconds % 86400) / 3600),
+      Math.floor((seconds % 3600) / 60),
+      seconds % 60
+    ];
+    values.forEach((value, index) => {
+      units[index].textContent = value.toLocaleString(lang, { minimumIntegerDigits: 2 });
+    });
+  }
+
+  intervalId = setInterval(updateCountdown, 1000);
+  updateCountdown();
+}
 
 function loadHeicConverter() {
   if (typeof window.heic2any === "function") return Promise.resolve(window.heic2any);
