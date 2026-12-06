@@ -66,7 +66,7 @@ introVideoWrapper?.addEventListener("click", async () => {
 
     setTimeout(() => {
       introVideoWrapper.remove();
-      startAutoScroll({ speed: 1, pauseOnInput: true });
+      startAutoScroll({ speed: .8, pauseOnInput: true });
     }, 5000)
   }, 5000);
 
